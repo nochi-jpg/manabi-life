@@ -41,6 +41,7 @@ const Milestone = (() => {
       kids: G.people.filter((p) => p.role === 'child').map((p) => p.id),
       pref: G.pref, abroad: !!G.flags.lives_abroad, house: !!G.flags.owns_house, pregnant: !!G.flags.pregnant,
       ill: ILL.filter((f) => G.flags[f]),
+      hosp: !!G.vars.hosp, facility: !!G.flags.in_facility,
       alive: G.people.filter((p) => LOSS.includes(p.role) && p.alive).map((p) => p.id),
     };
   }
@@ -55,7 +56,7 @@ const Milestone = (() => {
     const wasSchool = SCHOOL.includes(a.stage), isSchool = SCHOOL.includes(b.stage);
     if (b.stage !== a.stage || (isSchool && b.school !== a.school)) {
       if (wasSchool && a.school && (!isSchool || b.school !== a.school) && b.stage !== 'ronin') add('進路', `${a.school}を卒業した`, '', 'graduation');
-      if (isSchool && b.school && b.school !== a.school) add('進路', `${b.school}に入学した`, b.stage === 'elem' ? 'ランドセルを背負って、小学生になった。' : '', b.stage === 'elem' ? 'entrance_elem' : null);
+      if (isSchool && b.school && b.school !== a.school) add('進路', `${b.school}に入学した`, b.stage === 'elem' ? 'ランドセルを背負って、小学生になった。' : '', 'entrance');
       if (b.stage === 'ronin') add('進路', '浪人することになった', '来年の入試に向けて、もう1年勉強する。');
     }
     // ---- 仕事 ----
@@ -79,6 +80,9 @@ const Milestone = (() => {
     if (b.abroad && !a.abroad) add('くらし', '海外で暮らし始めた', '');
     else if (b.pref !== a.pref) add('くらし', `${Fam.prefName(b.pref)}に引っ越した`, `${Fam.prefName(a.pref)}から${Fam.prefName(b.pref)}へ。`, 'move');
     if (b.house && !a.house) add('くらし', 'マイホームを手に入れた', '', 'house');
+    // ---- 入院・施設（CGはなく、病院・施設の背景を出す） ----
+    if (b.hosp && !a.hosp) add('健康', '入院した', 'しばらく病院で過ごすことになった。');
+    if (b.facility && !a.facility) add('くらし', '介護施設で暮らし始めた', '');
     // ---- 健康・別れ（現実的モードだけで起きる） ----
     for (const f of b.ill.filter((x) => !a.ill.includes(x))) add('健康', `${D().flags.flags.health[f] || '大きな病気'}と診断された`, '');
     for (const id of a.alive.filter((x) => !b.alive.includes(x))) { const p = G.people.find((q) => q.id === id); if (p && !p.alive) add('別れ', `${roleLabel(p)}の${nm(p)}が亡くなった`, ''); }
