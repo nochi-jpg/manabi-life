@@ -42,6 +42,7 @@ const Tutorial = (() => {
     const n = cur.n ? `<span class="tn num">${cur.i + 1} / ${cur.n}</span>` : '';
     bub.innerHTML = `<div class="th">${n}<b>${cur.h}</b></div><p>${cur.b}</p><div class="tb">${cur.skip ? '<button id="tutSkip">スキップ</button>' : '<span></span>'}<button class="main" id="tutNx">${cur.last ? 'わかった' : 'つぎへ ▶'}</button></div>`;
     const bw = Math.min(560, W - 32); bub.style.width = bw + 'px';
+    o.classList.add('on'); // 表示してから高さをはかる（表示前だと0になり、画面の外に出てしまう）
     const bh = bub.offsetHeight;
     let x, y;
     if (!r) { x = (W - bw) / 2; y = (H - bh) / 2; }
@@ -50,6 +51,7 @@ const Tutorial = (() => {
       const below = r.y + r.h + pad + 16, above = r.y - pad - 16 - bh;
       y = below + bh <= H - 16 ? below : above >= 16 ? above : clamp(r.y + r.h / 2 - bh / 2, 16, H - bh - 16);
     }
+    y = clamp(y, 16, Math.max(16, H - bh - 16)); // どんなときも画面の中に
     Object.assign(bub.style, { left: x + 'px', top: y + 'px' });
     o.classList.add('on');
     $('#tutNx', o).onclick = () => { Audio2.se('click'); cur.next(); };
