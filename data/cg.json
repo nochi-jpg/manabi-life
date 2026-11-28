@@ -3,7 +3,8 @@
   "list": [
     { "id": "cg_exam", "use": "受験・資格・公務員試験の試験中（試験.jpg）" },
     { "id": "cg_exam_result", "use": "受験の合格・不合格どちらも（合格発表.jpg）" },
-    { "id": "cg_job_result", "use": "就職・転職の結果待ちと、内定・不合格どちらも（内定合格不合格.jpg）" },
+    { "id": "cg_interview", "use": "就職・転職の面接中（面接のドア）" },
+    { "id": "cg_job_result", "use": "就職・転職の結果（内定・不採用どちらも。内定合格不合格.jpg）" },
     { "id": "cg_propose", "use": "プロポーズの選択肢（プロポーズ.jpg）" },
     { "id": "cg_engage", "use": "結婚式をどうするかの選択肢（婚約.jpg）" },
     { "id": "cg_wedding", "use": "結婚の分岐点（結婚.jpg）" },
@@ -19,8 +20,8 @@
     "ev_m_kokushi_doctor": "cg_exam", "ev_m_kokushi_dentist": "cg_exam", "ev_m_kokushi_pharm": "cg_exam", "ev_m_kokushi_nurse": "cg_exam",
     "ev_m_license_exam": "cg_exam", "ev_m_shihou": "cg_exam", "ev_r_qualify": "cg_exam", "ev_r_eiken": "cg_exam", "ev_r_kentei": "cg_exam",
     "ev_m_civil_exam": "cg_exam", "ev_m_kyosai": "cg_exam",
-    "ev_m_hs_job_hunt": "cg_job_result", "ev_m_hs_job_hunt2": "cg_job_result", "ev_m_job_hunt": "cg_job_result", "ev_m_job_hunt_autumn": "cg_job_result",
-    "ev_m_after_jhs_work": "cg_job_result", "ev_m_job_review": "cg_job_result", "ev_r_job_search": "cg_job_result", "ev_r_headhunt": "cg_job_result",
+    "ev_m_hs_job_hunt": "cg_interview", "ev_m_hs_job_hunt2": "cg_interview", "ev_m_job_hunt": "cg_interview", "ev_m_job_hunt_autumn": "cg_interview",
+    "ev_m_after_jhs_work": "cg_interview", "ev_m_job_review": "cg_interview", "ev_r_job_search": "cg_interview", "ev_r_headhunt": "cg_interview",
     "ev_r_propose": "cg_propose"
   },
   "suspenseResult": {
