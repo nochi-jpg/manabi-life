@@ -5,8 +5,8 @@
     { "id": "cg_exam_result", "use": "受験の合格・不合格どちらも（合格発表.jpg）" },
     { "id": "cg_job_result", "use": "就職・転職の結果待ちと、内定・不合格どちらも（内定合格不合格.jpg）" },
     { "id": "cg_propose", "use": "プロポーズの選択肢（プロポーズ.jpg）" },
-    { "id": "cg_engage", "use": "結婚の分岐点（婚約.jpg）" },
-    { "id": "cg_wedding", "use": "結婚式の選択肢（結婚.jpg）" },
+    { "id": "cg_engage", "use": "結婚式をどうするかの選択肢（婚約.jpg）" },
+    { "id": "cg_wedding", "use": "結婚の分岐点（結婚.jpg）" },
     { "id": "cg_pregnant", "use": "妊娠の分岐点（妊娠.jpg）" },
     { "id": "cg_birth", "use": "子どもの誕生の分岐点（出産.jpg）" },
     { "id": "cg_entrance", "use": "入学の分岐点（入学.jpg）" },
@@ -29,6 +29,6 @@
     "examEvents": ["ev_m_elem_exam", "ev_m_jhs_exam", "ev_m_hs_exam", "ev_m_post_exam", "ev_m_grad_school_exam", "ev_m_exam_retry", "ev_m_kokushi_doctor", "ev_m_kokushi_dentist", "ev_m_kokushi_pharm", "ev_m_kokushi_nurse", "ev_m_license_exam", "ev_m_shihou", "ev_r_qualify", "ev_r_eiken", "ev_r_kentei"],
     "jobEvents": ["ev_m_hs_job_hunt", "ev_m_hs_job_hunt2", "ev_m_job_hunt", "ev_m_job_hunt_autumn", "ev_m_after_jhs_work", "ev_m_job_review", "ev_r_job_search", "ev_r_headhunt", "ev_m_civil_exam", "ev_m_kyosai"]
   },
-  "choice": { "ev_r_propose": "cg_propose", "ev_r_proposed": "cg_propose", "ev_r_wedding": "cg_wedding" },
-  "milestone": { "entrance": "cg_entrance", "marry": "cg_engage", "pregnant": "cg_pregnant", "birth": "cg_birth", "move": "cg_move_city", "house": "cg_house" }
+  "choice": { "ev_r_propose": "cg_propose", "ev_r_proposed": "cg_propose", "ev_r_wedding": "cg_engage" },
+  "milestone": { "entrance": "cg_entrance", "marry": "cg_wedding", "pregnant": "cg_pregnant", "birth": "cg_birth", "move": "cg_move_city", "house": "cg_house" }
 }
